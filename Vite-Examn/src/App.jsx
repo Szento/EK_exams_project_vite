@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router';
 import './App.css';
 import Home from './pages/Home';
 import About from './pages/About';
-import PostalCode from './pages/PostalCode';
+import PostalCodes from './pages/PostalCodes';
 import Items from './pages/Items';
 
 
@@ -13,7 +13,7 @@ function App() {
     <Routes>
       <Route path='/' element={<Home />} />
       <Route path='/About' element={<About />} />
-      <Route path='/PostalCode' element={<PostalCode />} />
+      <Route path='/PostalCodes' element={<PostalCodes />} />
       <Route path='/Items' element={<Items />} />
     </Routes>
     </BrowserRouter>
