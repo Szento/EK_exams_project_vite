@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import styles from './App.module.css';
-import ThemeToggle from './ThemeToggle.jsx';
+import styles from "../App.module.css";
+import ThemeToggle from "../ThemeToggle.jsx";
 function Home() {
     const [theme, setTheme] = useState('light');
 
