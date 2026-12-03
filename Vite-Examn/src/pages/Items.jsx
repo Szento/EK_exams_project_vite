@@ -5,12 +5,17 @@ function Butthole( {f}){
 
 function Items() {
     function Loser(){
-       while(true){
-alert(Loser)
-        }
+      return <a>hhhhhhhhhhhhhhhhhhhhhhhhhhds</a>
     }
 
-   return <Butthole f =  {Loser}/>
+   return (
+   <>
+
+   <Butthole f =  {Loser}/>
+
+    </>
+   )
+
 }
 
 export default Items;
