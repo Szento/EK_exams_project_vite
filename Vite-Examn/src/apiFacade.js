@@ -1,6 +1,6 @@
 import Items from "./pages/Items";
 
-const BASE_URL = "http://localhost:8000/api/";
+const BASE_URL = import.meta.env.VITE_API_URL + "/";
 
 function handleHttpErrors(res){
     if (!res.ok){
@@ -71,6 +71,12 @@ function apiFacade(){
     //Shopping lists
     const getList = () => {
         return fetch(BASE_URL + "shoppinglists", makeOptions("GET", true))
+        .then(handleHttpErrors);
+    };
+
+        // Food waste, open for everyone, no token
+    const getFoodWaste = (zip) => {
+        return fetch(BASE_URL + "food-waste/" + zip, makeOptions("GET", false))
         .then(handleHttpErrors);
     };
 
@@ -156,6 +162,7 @@ function apiFacade(){
         addItem,
         updateItem,
         deleteItem,
+        getFoodWaste,
     };
 
     

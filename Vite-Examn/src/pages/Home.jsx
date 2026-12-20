@@ -8,19 +8,13 @@ function Home() {
 
   const zip = facade.getUser()?.zipCode ?? "2800";
 
-    useEffect(() => {
-    fetch(`http://localhost:8000/api/food-waste/${zip}`)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        return response.json();
-      })
+      useEffect(() => {
+    facade.getFoodWaste(zip)
       .then((data) => {
         setStores(data);
         setError("");
       })
-      .catch((err) => setError(err.message));
+      .catch(() => setError("Kunne ikke hente butikker"));
   }, [zip]);
 
   return (
