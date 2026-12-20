@@ -1,0 +1,23 @@
+.slider {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+}
+
+.slider-item {
+    flex: 0 0 160px;      /* every card has the same width */
+    height: 100px;
+    background: white;    /* white card - moved here from img */
+    overflow: hidden;     /* cuts off what is zoomed outside the card */
+    cursor: pointer;
+}
+
+.slider-item img{
+    width: 100%;
+    height: 100px;
+    object-fit: contain;
+    display: block;
+    background: white;
+    padding: 10%;
+    box-sizing: border-box;
+}
