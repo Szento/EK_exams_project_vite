@@ -200,3 +200,9 @@
   color: white;
   text-decoration: none;
 }
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}

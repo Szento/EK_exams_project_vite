@@ -7,6 +7,7 @@ import PostalCodes from "./pages/PostalCodes";
 import Items from "./pages/Items";
 import ProfileMenu from "./components/ProfileMenu";
 import facade from "./apiFacade";
+import ShoppingLists from "./pages/ShoppingLists";
 
 function App() {
   const [loggedIn, setLoggedIn] = useState(facade.loggedIn());
@@ -47,7 +48,10 @@ function App() {
   return (
     <BrowserRouter>
       <header className="top-bar">
-        <Link to="/" className="logo">Madspild</Link>
+        <nav className="nav-left">
+          <Link to="/" className="logo">TilbudShopping</Link>
+          {loggedIn && <Link to="/lists"> Mine lister</Link>}
+        </nav>
         <ProfileMenu loggedIn={loggedIn} logIn={logIn} register={register} logOut={logOut} loginError={loginError} clearError={() => setLoginError("")} />
       </header>
       <Routes>
@@ -55,6 +59,7 @@ function App() {
         <Route path="/About" element={<About />} />
         <Route path="/PostalCodes" element={<PostalCodes />} />
         <Route path="/Items" element={<Items />} />
+        <Route path="/lists" element={loggedIn ? <ShoppingLists /> : <p>Log ind for at tilføje lister</p>} />
       </Routes>
     </BrowserRouter>
   );

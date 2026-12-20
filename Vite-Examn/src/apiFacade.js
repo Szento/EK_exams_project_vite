@@ -1,3 +1,5 @@
+import Items from "./pages/Items";
+
 const BASE_URL = "http://localhost:8000/api/";
 
 function handleHttpErrors(res){
@@ -5,6 +7,12 @@ function handleHttpErrors(res){
         return Promise.reject({status: res.status, fullError: res.json() });
     }
     return res.json();
+}
+
+function handleNoContent(res){
+    if(!res.ok){
+        return Promise.reject({status: res.status, fullError: res.json()});
+    }
 }
 function apiFacade(){
     
@@ -59,6 +67,44 @@ function apiFacade(){
         return fetch(BASE_URL + "shoppinglists", options).then(handleHttpErrors);
     };
 
+    
+    //Shopping lists
+    const getList = () => {
+        return fetch(BASE_URL + "shoppinglists", makeOptions("GET", true))
+        .then(handleHttpErrors);
+    };
+
+    const createList = (name) => {
+        return fetch(BASE_URL + "shoppinglists", makeOptions("POST", true, {name, overallPrice: 0}))
+        .then(handleHttpErrors);
+    };
+
+    const deleteList = (listId) => {
+        return fetch(BASE_URL + "shoppinglists/" + listId, makeOptions("DELETE", true))
+        .then(handleNoContent);
+    };
+
+    // Items in list
+    const getItems = (listId) => {
+        return fetch(BASE_URL + "shoppinglists/" + listId + "/items", makeOptions("GET", true))
+        .then(handleHttpErrors);
+    };
+
+    const addItem = (listId, item) => {
+        return fetch(BASE_URL + "shoppinglists/" + listId + "/items", makeOptions("POST", true, item))
+        .then(handleHttpErrors);
+    };
+
+    const updateItem = (listId, itemId, item) => {
+        return fetch(BASE_URL + "shoppinglists/" + listId + "/items/" + itemId, makeOptions("PUT", true, item))
+        .then(handleHttpErrors);
+    };
+
+    const deleteItem = (listId, itemId) => {
+        return fetch(BASE_URL + "shoppinglists/" + listId + "/items/" + itemId, makeOptions("DELETE", true))
+        .then(handleNoContent);
+    };
+
     const makeOptions = (method, addToken, body) => {
         const opts = {
             method: method,
@@ -103,6 +149,13 @@ function apiFacade(){
         fetchData,
         getUserRoles,
         hasUserAccess,
+        getList,
+        createList,
+        deleteList,
+        getItems,
+        addItem,
+        updateItem,
+        deleteItem,
     };
 
     
